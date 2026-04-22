@@ -112,8 +112,9 @@ void EntityManager::OnAllInitialized()
 
     if (!CBaseEntity_DispatchSpawn)
     {
-        CSSHARP_CORE_CRITICAL("Failed to find signature for \'CBaseEntity_DispatchSpawn\'");
-        return;
+        // AG2 (Apr 2026) invalidated this signature. Don't abort initialisation; the
+        // DispatchSpawn native is null-guarded so the rest of CSS continues to work.
+        CSSHARP_CORE_WARN("Failed to find signature for \'CBaseEntity_DispatchSpawn\' (DispatchSpawn native will be a no-op)");
     }
 
     CBaseEntity_TakeDamageOld = (decltype(CBaseEntity_TakeDamageOld))((

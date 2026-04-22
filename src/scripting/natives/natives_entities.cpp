@@ -99,6 +99,11 @@ void* GetEntityPointerFromHandle(ScriptContext& scriptContext)
 
 void DispatchSpawn(ScriptContext& scriptContext)
 {
+    if (!CBaseEntity_DispatchSpawn)
+    {
+        CSSHARP_CORE_WARN("DispatchSpawn called but its signature was not resolved on this game build; skipping.");
+        return;
+    }
     auto entity = scriptContext.GetArgument<void*>(0);
     auto keyValues = scriptContext.GetArgument<CEntityKeyValues*>(1);
     CBaseEntity_DispatchSpawn(entity, keyValues);
